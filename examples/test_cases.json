@@ -1,0 +1,20 @@
+[
+  {
+    "name": "supported answer",
+    "reference": "Employees may claim up to $50 per day for meals. Receipts must be submitted within 30 days.",
+    "answer": "Employees may claim up to $50 per day for meals.",
+    "expected_verdict": "SUPPORTED"
+  },
+  {
+    "name": "unsupported answer",
+    "reference": "Employees may claim up to $50 per day for meals. Receipts must be submitted within 30 days.",
+    "answer": "Employees receive free hotel stays on business trips.",
+    "expected_verdict": "NOT_SUPPORTED"
+  },
+  {
+    "name": "partially supported answer",
+    "reference": "Employees may claim up to $50 per day for meals. Receipts must be submitted within 30 days.",
+    "answer": "Employees may claim up to $50 per day for meals and will be reimbursed within 10 days.",
+    "expected_verdict": "PARTIALLY_SUPPORTED"
+  }
+]
