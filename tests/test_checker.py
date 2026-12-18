@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -87,3 +88,23 @@ def test_conflicting_deadlines_for_same_action_are_contradicted():
 
 def test_and_inside_noun_phrase_does_not_split_claim():
     assert split_claims("The policy covers tea and coffee.") == ["The policy covers tea and coffee."]
+
+
+def test_json_examples_match_their_expected_verdicts():
+    examples_path = Path(__file__).resolve().parents[1] / "examples" / "test_cases.json"
+    examples = json.loads(examples_path.read_text(encoding="utf-8"))
+
+    assert len(examples) == 3, f"Expected exactly three examples in {examples_path}"
+    expected_categories = {SUPPORTED, NOT_SUPPORTED, PARTIALLY_SUPPORTED}
+    actual_categories = {example["expected_verdict"] for example in examples}
+    assert actual_categories == expected_categories, (
+        f"Expected example verdict categories {expected_categories}, got {actual_categories}"
+    )
+
+    for example in examples:
+        results = check_answer(example["reference"], example["answer"])
+        overall_verdict = results[0]["verdict"] if results else None
+        assert overall_verdict == example["expected_verdict"], (
+            f"Example '{example['name']}' expected {example['expected_verdict']}, "
+            f"got {overall_verdict}. Results: {results}"
+        )
